@@ -123,11 +123,6 @@ class Work(object):
         ok_pages = [i[0] for i in whole_page_ok.data]
 
         chapters = Counter()
-        for uid, label in pages.data:
-            page = Page.from_path(
-                base_path, uid, self.image_type, label, uid in ok_pages)
-            chapters.update(page.get_chapters())
-            self.pages[uid] = page
         return chapters
 
     @staticmethod
