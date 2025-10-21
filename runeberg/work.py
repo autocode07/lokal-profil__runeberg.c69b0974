@@ -363,7 +363,8 @@ class Work(object):
         Check whether DjVuLibre is installed, on PATH and marked as
         executable.
         """
-        return (which('djvm') is not None and which('cjb2') is not None)
+        import shutil
+        return shutil.which('djvused') is not None
 
 
 class NoImagesError(Exception):
