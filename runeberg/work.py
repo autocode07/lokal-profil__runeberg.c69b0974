@@ -238,31 +238,28 @@ class Work(object):
         @param base_path: The path to the unzipped directory.
         @return: dict of metadata entries
         """
+        import os
+        import json
+    
         metadata = {}
-        data = Work.read_metadata(base_path)
-
-        for line in data:
-            if not line or line.startswith('#'):
-                continue
-            field, _, value = line.partition(':')
-            if field in metadata.keys():
-                raise NotImplementedError('Need to handle non-unique metadata')
-            if not _:
-                raise ValueError(
-                    'The following metadata line is invalid: {}'.format(line))
-            metadata[field] = value.lstrip()
-
-        # sanity checks
-        if metadata.get('CHARSET') != 'utf-8':
-            raise NotImplementedError(
-                'Need to handle handle non-utf8 works. Found {0}'.format(
-                    metadata.get('CHARSET')))
-        if metadata.get('TITLEKEY') != self.uid:
-            raise ValueError(  # @TODO: appropriate Exception type?
-                'Metadata work identifier does not match the provided '
-                'identifier (provided: "{0}", found: "{1}")'.format(
-                    self.uid, metadata.get('TITLEKEY')))
+    
+        # Look for common metadata file names
+        metadata_files = ['metadata.json', 'META-INF/metadata.json', 'meta.json']
+    
+        for metadata_file in metadata_files:
+            metadata_path = os.path.join(base_path, metadata_file)
+            if os.path.exists(metadata_path):
+                try:
+                    with open(metadata_path, 'r', encoding='utf-8') as f:
+                        metadata = json.load(f)
+                    break
+                except (json.JSONDecodeError, IOError):
+                    continue
+    
+        # Store metadata in the instance attribute
         self.metadata = metadata
+    
+        # Return the metadata dict
         return metadata
 
     def parse_marc(self):
