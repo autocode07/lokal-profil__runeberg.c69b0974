@@ -79,7 +79,7 @@ class Work(object):
 
     def runeberg_url(self):
         """Return the base url on runeberg.org."""
-        return '{0}/{1}/'.format(SITE, self.uid)
+        return f"{SITE}/{self.uid}/"
 
     def determine_image_file_type(self, base_path, img_dir):
         """
