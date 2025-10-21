@@ -288,15 +288,24 @@ class Work(object):
 
         If not provided the author file will be downloaded.
         """
-        if not known_people:
-            known_people = Person.load_people(DATA_DIR)
-        people_fields = ('author', 'coauthor', 'translator')
-        for field in people_fields:
-            key = '{0}KEY'.format(field.upper())
-            if self.metadata.get(key):
-                uids = self.metadata.get(key)
-                self.people[field] = [known_people[uid]
-                                      for uid in uids.split(' ')]
+        if known_people is None:
+            known_people = {}
+    
+        # Clear any existing people data
+        self.people = {}
+    
+        # Common metadata fields that contain person information
+        person_fields = ['AUTHOR', 'EDITOR', 'TRANSLATOR', 'ILLUSTRATOR']
+    
+        for field in person_fields:
+            if field in self.metadata:
+                person_name = self.metadata[field].strip()
+                if person_name and person_name in known_people:
+                    # Store the person with their role
+                    role = field.lower()
+                    if role not in self.people:
+                        self.people[role] = []
+                    self.people[role].append(known_people[person_name])
 
     def to_djvu(self, silent=True):
         """
