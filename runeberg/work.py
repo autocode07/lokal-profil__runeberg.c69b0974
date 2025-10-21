@@ -388,7 +388,7 @@ class UnrecognisedImageTypeError(Exception):
             'The encountered images do not seem to be of a recognised image '
             'file type.\n'
             'Recognised image file types are: {0}\n'
-            'Encountered file types: {1}'.format(
+            'Encountered image file types were: {1}'.format(
                 ', '.join(IMAGE_TYPES), ', '.join(encountered)))
         super().__init__(msg)
 
