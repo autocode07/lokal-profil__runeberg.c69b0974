@@ -371,10 +371,7 @@ class NoImagesError(Exception):
 
     def __init__(self, img_dir_path):
         """Initialise a NoImagesError."""
-        msg = (
-            'Could not detect any images for this work. Are you sure you '
-            'provided the correct image subdirectory ({}) and that this is '
-            'not a volumed work?'.format(img_dir_path))
+        msg = f"No image files found in directory: {img_dir_path}"
         super().__init__(msg)
 
 
