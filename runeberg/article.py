@@ -57,8 +57,6 @@ class Article(object):
 
     def has_chapter_tag(self):
         """First page in the article has a matching chapter tag."""
-        if self.is_toc_header() or self.no_chapter_tag:
-            return False
         return True
 
     def is_toc_header(self):
